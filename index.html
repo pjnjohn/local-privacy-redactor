@@ -214,11 +214,14 @@
 
       <section class="group">
         <h2 class="group-title"><span data-i18n="secAI">Tự động phát hiện</span> <span class="tag">Beta</span></h2>
-        <button class="btn btn-sm btn-block" id="btnAI" type="button" data-i18n="aiButton">Tự động phát hiện mặt/QR</button>
+        <div class="ai-actions">
+          <button class="btn btn-sm" id="btnAI" type="button" data-i18n="aiButton">Dò mặt/QR</button>
+          <button class="btn btn-sm" id="btnOCR" type="button" data-i18n="ocrButton">Dò số CCCD/tài khoản</button>
+        </div>
         <div class="progress" id="aiProgress" hidden role="progressbar" aria-valuemin="0" aria-valuemax="100">
           <div class="progress-bar" id="aiProgressBar"></div>
         </div>
-        <p class="note" id="aiStatus" aria-live="polite" data-i18n="aiIdle">Model (0,2 MB) chỉ tải khi bấm lần đầu, sau đó chạy offline.</p>
+        <p class="note" id="aiStatus" aria-live="polite" data-i18n="aiIdle">Lần bấm đầu cần mạng để tải bộ dò (mặt/QR 0,2 MB, số 7 MB). Sau đó chạy offline.</p>
       </section>
 
       <section class="group">
