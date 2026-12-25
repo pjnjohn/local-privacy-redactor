@@ -1,0 +1,21 @@
+{
+  "name": "Local Privacy Redactor",
+  "short_name": "Redactor",
+  "description": "Che thông tin nhạy cảm trên ảnh (CCCD, hóa đơn, sao kê) 100% offline ngay trên trình duyệt.",
+  "lang": "vi",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#151922",
+  "theme_color": "#1c222d",
+  "categories": ["utilities", "productivity", "security"],
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

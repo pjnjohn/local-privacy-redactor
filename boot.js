@@ -1,0 +1,1 @@
+(function(){var t=document.documentElement,a="dark",e=(navigator.language||"vi").toLowerCase().indexOf("vi")===0?"vi":"en";try{a=localStorage.getItem("lpr-theme")||a,e=localStorage.getItem("lpr-lang")||e}catch{}var n=/[?&]lang=(vi|en)\b/.exec(location.search);n&&(e=n[1]),t.dataset.theme=a==="light"?"light":"dark",t.lang=e==="en"?"en":"vi"})();

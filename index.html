@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <!-- Chặn mọi kết nối ra ngoài domain này: ảnh không thể bị gửi đi đâu khác -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+
+  <!-- ===== SEO ===== -->
+  <!-- Đổi domain: thay mọi "https://pjnjohn.github.io/local-privacy-redactor" trong index.html, robots.txt, sitemap.xml -->
+  <title>Che thông tin nhạy cảm trên ảnh, 100% offline | Local Privacy Redactor</title>
+  <meta name="description" content="Che số CCCD, số tài khoản, khuôn mặt và mã QR trên ảnh ngay trong trình duyệt. Chạy offline, ảnh không rời khỏi máy. Miễn phí, không cần cài đặt.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://pjnjohn.github.io/local-privacy-redactor/">
+  <!-- Song ngữ trên cùng một trang: tiếng Anh mở bằng ?lang=en -->
+  <link rel="alternate" hreflang="vi" href="https://pjnjohn.github.io/local-privacy-redactor/">
+  <link rel="alternate" hreflang="en" href="https://pjnjohn.github.io/local-privacy-redactor/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://pjnjohn.github.io/local-privacy-redactor/">
+
+  <!-- ===== Open Graph (Facebook, Zalo, Reddit) ===== -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Local Privacy Redactor">
+  <meta property="og:title" content="Che thông tin nhạy cảm trên ảnh, 100% offline">
+  <meta property="og:description" content="Che số CCCD, số tài khoản, khuôn mặt và mã QR ngay trong trình duyệt. Ảnh không rời khỏi máy bạn.">
+  <meta property="og:url" content="https://pjnjohn.github.io/local-privacy-redactor/">
+  <!-- og-image.png: ảnh 1200×630 hiện khi dán link. URL phải là URL tuyệt đối. -->
+  <meta property="og:image" content="https://pjnjohn.github.io/local-privacy-redactor/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Local Privacy Redactor: che thông tin trên ảnh CCCD, chạy offline">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <!-- ===== Twitter / X ===== -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Che thông tin nhạy cảm trên ảnh, 100% offline">
+  <meta name="twitter:description" content="Che số CCCD, số tài khoản, khuôn mặt và mã QR ngay trong trình duyệt. Ảnh không rời khỏi máy bạn.">
+  <meta name="twitter:image" content="https://pjnjohn.github.io/local-privacy-redactor/og-image.png">
+  <meta name="twitter:image:alt" content="Local Privacy Redactor: che thông tin trên ảnh CCCD, chạy offline">
+
+  <!-- ===== PWA ===== -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#171b24">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Redactor">
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="boot.js"></script>
+
+  <!-- ===== Structured data. Bản tiếng Anh được seo.js ghi đè khi mở ?lang=en ===== -->
+  <script type="application/ld+json" id="ldApp">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Local Privacy Redactor",
+    "url": "https://pjnjohn.github.io/local-privacy-redactor/",
+    "image": "https://pjnjohn.github.io/local-privacy-redactor/og-image.png",
+    "description": "Công cụ che thông tin nhạy cảm trên ảnh (CCCD, hóa đơn, sao kê ngân hàng, phiếu xét nghiệm) chạy offline ngay trên trình duyệt. Ảnh không được gửi lên máy chủ.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Trình duyệt hiện đại có hỗ trợ Canvas và Service Worker",
+    "inLanguage": ["vi", "en"],
+    "isAccessibleForFree": true,
+    "featureList": [
+      "Che bằng ô đen hoặc làm mờ",
+      "Watermark chữ chéo chống giả mạo",
+      "Tải ảnh PNG chất lượng gốc",
+      "Chạy offline sau lần mở đầu tiên"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "name": "Bản miễn phí",
+      "price": "0",
+      "priceCurrency": "VND",
+      "description": "Che ảnh, watermark và tải PNG miễn phí. Bản Pro (xử lý hàng loạt, xuất PDF) sẽ mở bán sau."
+    }
+  }
+  </script>
+  <script type="application/ld+json" id="ldFaq">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Có cần cài đặt không?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Không. Mở trang là dùng được ngay. Nếu muốn, bạn bấm Cài ứng dụng để thêm vào màn hình chính và mở cả khi không có mạng." }
+      },
+      {
+        "@type": "Question",
+        "name": "Có mất phí không?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Che ảnh, chèn watermark và tải PNG đều miễn phí. Bản Pro để xử lý hàng loạt và xuất PDF sẽ mở bán sau." }
+      },
+      {
+        "@type": "Question",
+        "name": "Ảnh CCCD, sao kê của tôi có bị lưu lại không?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Không. Ảnh chỉ nằm trong bộ nhớ của tab đang mở và biến mất khi bạn đóng tab. Trang không có máy chủ nhận ảnh và không ghi ảnh vào bộ nhớ lưu trữ của trình duyệt." }
+      },
+      {
+        "@type": "Question",
+        "name": "Có chạy offline thật không?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Có. Sau lần mở đầu tiên, toàn bộ giao diện được lưu trên máy. Bạn tắt Wi-Fi rồi tải lại trang, mọi chức năng che và xuất ảnh vẫn hoạt động." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<div class="app" id="app">
+  <!-- ===== Header ===== -->
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-logo" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="5" y="3" width="22" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>
+        <rect x="9" y="9" width="14" height="4" rx="1" class="logo-bar"/>
+        <rect x="9" y="16" width="9" height="2" rx="1" fill="currentColor" opacity=".55"/>
+        <rect x="9" y="21" width="12" height="2" rx="1" fill="currentColor" opacity=".55"/>
+      </svg>
+      <h1 class="brand-name">Local Privacy Redactor</h1>
+    </div>
+
+    <div class="offline-badge" id="offlineBadge">
+      <span class="dot" aria-hidden="true"></span>
+      <span data-i18n="badgeOffline">100% Offline • Ảnh không rời khỏi máy</span>
+    </div>
+
+    <div class="top-actions">
+      <button class="btn btn-ghost btn-sm" id="btnInstall" type="button" hidden data-i18n="install">Cài ứng dụng</button>
+      <button class="btn btn-ghost btn-sm btn-lang" id="btnLang" type="button" data-i18n-attr="title:langSwitch;aria-label:langSwitch">EN</button>
+      <button class="btn btn-ghost btn-sm btn-icon" id="btnTheme" type="button" data-i18n-attr="title:themeSwitch;aria-label:themeSwitch">
+        <svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+        <svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== Khung thao tác chính ===== -->
+  <main class="workspace">
+    <section class="stage" id="stage" aria-label="Canvas">
+      <!-- Trạng thái chưa có ảnh -->
+      <div class="dropzone" id="dropzone">
+        <svg class="dropzone-art" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="8" y="12" width="48" height="40" rx="6" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <rect x="15" y="21" width="14" height="16" rx="2" fill="currentColor" opacity=".35"/>
+          <rect x="34" y="22" width="16" height="5" rx="1.5" class="logo-bar"/>
+          <rect x="34" y="31" width="12" height="3" rx="1.5" fill="currentColor" opacity=".45"/>
+          <rect x="15" y="43" width="30" height="3" rx="1.5" fill="currentColor" opacity=".45"/>
+        </svg>
+        <h2 class="dropzone-title" data-i18n="dropTitle">Kéo thả ảnh vào đây</h2>
+        <p class="dropzone-sub" data-i18n="dropSub">CCCD, hóa đơn, sao kê, phiếu xét nghiệm. Ảnh được xử lý ngay trên máy bạn.</p>
+        <div class="dropzone-actions">
+          <button class="btn btn-primary" id="btnPick" type="button" data-i18n="pickFile">Chọn ảnh từ máy</button>
+          <button class="btn" id="btnDemo" type="button" data-i18n="useDemo">Dùng ảnh mẫu CCCD demo</button>
+        </div>
+        <p class="dropzone-tip" data-i18n="dropPaste">Hoặc dán ảnh bằng Ctrl+V</p>
+      </div>
+
+      <!-- Canvas hiển thị + nút xóa nổi trên vùng đang chọn -->
+      <div class="canvas-wrap" id="canvasWrap" hidden>
+        <canvas id="view"></canvas>
+        <button class="del-chip" id="btnDelFloat" type="button" hidden data-i18n-attr="title:removeRegion;aria-label:removeRegion">×</button>
+      </div>
+      <p class="stage-hint" id="stageHint" hidden data-i18n="stageHint">Kéo để vẽ vùng che • Chạm vào vùng để chọn, kéo vùng đang chọn để di chuyển</p>
+    </section>
+
+    <!-- ===== Bảng điều khiển ===== -->
+    <aside class="panel" id="panel">
+      <section class="group">
+        <h2 class="sr-only" data-i18n="secImage">Ảnh</h2>
+        <div class="row">
+          <button class="btn btn-sm grow" id="btnPick2" type="button" data-i18n="changeImage">Chọn ảnh khác</button>
+          <button class="btn btn-sm grow" id="btnDemo2" type="button" data-i18n="demoShort">Ảnh mẫu CCCD</button>
+        </div>
+      </section>
+
+      <section class="group">
+        <h2 class="group-title" data-i18n="secRedact">Vùng che</h2>
+        <div class="segmented" role="radiogroup" aria-labelledby="lblTool">
+          <span id="lblTool" class="sr-only" data-i18n="secRedact">Vùng che</span>
+          <button class="seg is-active" id="toolBlackout" type="button" role="radio" aria-checked="true" data-tool="blackout">
+            <span class="swatch swatch-black" aria-hidden="true"></span><span data-i18n="toolBlackout">Ô đen</span>
+          </button>
+          <button class="seg" id="toolBlur" type="button" role="radio" aria-checked="false" data-tool="blur">
+            <span class="swatch swatch-blur" aria-hidden="true"></span><span data-i18n="toolBlur">Làm mờ</span>
+          </button>
+        </div>
+        <label class="field field-inline" for="blurStrength">
+          <span data-i18n="blurStrength">Độ mờ</span>
+          <input type="range" id="blurStrength" min="6" max="40" step="1" value="20">
+        </label>
+        <div class="row">
+          <button class="btn btn-sm grow" id="btnUndo" type="button" disabled data-i18n="undo">Hoàn tác</button>
+          <button class="btn btn-sm grow" id="btnDelete" type="button" disabled data-i18n="deleteSel">Xóa vùng</button>
+          <button class="btn btn-sm grow btn-danger" id="btnClear" type="button" disabled data-i18n="clearAll">Xóa hết</button>
+        </div>
+        <ul class="chips" id="regionList" aria-live="polite"></ul>
+        <p class="note" data-i18n="blurNote">Số và chữ nên dùng ô đen, làm mờ hợp với mặt.</p>
+      </section>
+
+      <section class="group">
+        <h2 class="group-title"><span data-i18n="secAI">Tự động phát hiện</span> <span class="tag">Beta</span></h2>
+        <button class="btn btn-sm btn-block" id="btnAI" type="button" data-i18n="aiButton">Tự động phát hiện mặt/QR</button>
+        <div class="progress" id="aiProgress" hidden role="progressbar" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-bar" id="aiProgressBar"></div>
+        </div>
+        <p class="note" id="aiStatus" aria-live="polite" data-i18n="aiIdle">Model chỉ tải khi bấm lần đầu, sau đó chạy offline.</p>
+      </section>
+
+      <section class="group">
+        <h2 class="group-title" data-i18n="secWatermark">Watermark chống giả mạo</h2>
+        <label class="switch" for="wmOn">
+          <input type="checkbox" id="wmOn">
+          <span class="switch-track" aria-hidden="true"></span>
+          <span data-i18n="wmToggle">Chèn chữ chéo phủ toàn ảnh</span>
+        </label>
+        <label class="field" for="wmText">
+          <span data-i18n="wmText">Nội dung</span>
+          <input type="text" id="wmText" maxlength="80" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="row">
+          <label class="field field-inline grow" for="wmOpacity">
+            <span data-i18n="wmOpacity">Độ đậm</span>
+            <input type="range" id="wmOpacity" min="5" max="80" step="1" value="28">
+          </label>
+          <label class="field field-inline" for="wmColor">
+            <span data-i18n="wmColor">Màu chữ</span>
+            <input type="color" id="wmColor" value="#e5484d">
+          </label>
+        </div>
+      </section>
+
+      <section class="group">
+        <h2 class="group-title" data-i18n="secExport">Xuất file</h2>
+        <button class="btn btn-primary btn-block" id="btnExport" type="button" disabled data-i18n="exportPng">Tải ảnh PNG</button>
+        <p class="note" data-i18n="exportNote">Chất lượng gốc, không kèm EXIF hay vị trí chụp.</p>
+        <!-- Chỗ chờ tính năng Pro -->
+        <div class="pro-row">
+          <span class="tag tag-pro">Pro</span>
+          <span class="pro-text" data-i18n="proFeature">Xử lý hàng loạt &amp; Xuất PDF</span>
+          <button class="btn btn-sm" id="btnPro" type="button" data-i18n="proOpen">Mở khóa</button>
+        </div>
+      </section>
+
+      <p class="panel-foot" id="swState" aria-live="polite"></p>
+    </aside>
+  </main>
+</div>
+
+<!-- ===== Nội dung giới thiệu (nằm dưới khung app, không che workspace) ===== -->
+<div class="landing">
+  <section class="land-block" aria-labelledby="howTitle">
+    <h2 id="howTitle" data-i18n="howTitle">Cách dùng nhanh</h2>
+    <ol class="steps">
+      <li>
+        <h3 data-i18n="how1T">Kéo thả ảnh</h3>
+        <p data-i18n="how1D">Thả ảnh CCCD, hóa đơn hay sao kê vào khung phía trên, hoặc chọn file từ máy.</p>
+      </li>
+      <li>
+        <h3 data-i18n="how2T">Che và chèn watermark</h3>
+        <p data-i18n="how2D">Kéo để vẽ ô đen hoặc vùng làm mờ lên chỗ cần giấu. Bật watermark ghi rõ mục đích sử dụng.</p>
+      </li>
+      <li>
+        <h3 data-i18n="how3T">Tải về</h3>
+        <p data-i18n="how3D">Bấm Tải ảnh PNG. File được tạo ngay trên máy, giữ nguyên độ phân giải gốc.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="land-block" aria-labelledby="safeTitle">
+    <h2 id="safeTitle" data-i18n="safeTitle">Vì sao an toàn hơn web che ảnh online</h2>
+    <p data-i18n="safeP1">Nhiều công cụ online tải ảnh của bạn lên máy chủ để xử lý. Ở đây mọi thao tác chạy bằng canvas ngay trong trình duyệt, và trang tự chặn mọi kết nối tới domain khác. Bạn không cần tin lời chúng tôi, hãy tự kiểm tra:</p>
+    <ol class="checks">
+      <li data-i18n="safeS1">Nhấn F12 để mở DevTools, chọn tab Network.</li>
+      <li data-i18n="safeS2">Mở ảnh, vẽ vùng che rồi tải về. Danh sách không có request nào mang ảnh đi.</li>
+      <li data-i18n="safeS3">Chọn Offline trong tab Network, hoặc tắt Wi-Fi, rồi làm lại. Mọi thứ vẫn chạy.</li>
+    </ol>
+  </section>
+
+  <section class="land-block" aria-labelledby="faqTitle">
+    <h2 id="faqTitle" data-i18n="faqTitle">Câu hỏi thường gặp</h2>
+    <dl class="faq">
+      <div>
+        <dt data-i18n="faq1Q">Có cần cài đặt không?</dt>
+        <dd data-i18n="faq1A">Không. Mở trang là dùng được ngay. Nếu muốn, bạn bấm Cài ứng dụng để thêm vào màn hình chính và mở cả khi không có mạng.</dd>
+      </div>
+      <div>
+        <dt data-i18n="faq2Q">Có mất phí không?</dt>
+        <dd data-i18n="faq2A">Che ảnh, chèn watermark và tải PNG đều miễn phí. Bản Pro để xử lý hàng loạt và xuất PDF sẽ mở bán sau.</dd>
+      </div>
+      <div>
+        <dt data-i18n="faq3Q">Ảnh CCCD, sao kê của tôi có bị lưu lại không?</dt>
+        <dd data-i18n="faq3A">Không. Ảnh chỉ nằm trong bộ nhớ của tab đang mở và biến mất khi bạn đóng tab. Trang không có máy chủ nhận ảnh và không ghi ảnh vào bộ nhớ lưu trữ của trình duyệt.</dd>
+      </div>
+      <div>
+        <dt data-i18n="faq4Q">Có chạy offline thật không?</dt>
+        <dd data-i18n="faq4A">Có. Sau lần mở đầu tiên, toàn bộ giao diện được lưu trên máy. Bạn tắt Wi-Fi rồi tải lại trang, mọi chức năng che và xuất ảnh vẫn hoạt động.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <footer class="land-foot">
+    <span>Local Privacy Redactor · <a href="https://pjnjohn.github.io/">Trung · Kỹ sư AI</a></span>
+    <span data-i18n="badgeOffline">100% Offline • Ảnh không rời khỏi máy</span>
+  </footer>
+</div>
+
+<!-- ===== Modal License Key (Pro) ===== -->
+<dialog class="modal" id="proModal" aria-labelledby="proTitle">
+  <form method="dialog" class="modal-body" id="proForm">
+    <h2 id="proTitle"><span class="tag tag-pro">Pro</span> <span data-i18n="proTitle">Local Privacy Redactor Pro</span></h2>
+    <p data-i18n="proLead">Bản Pro đang được hoàn thiện. Khi mở bán, bạn nhập License Key tại đây để mở khóa:</p>
+    <ul class="pro-list">
+      <li data-i18n="proF1">Che hàng loạt nhiều ảnh cùng lúc</li>
+      <li data-i18n="proF2">Xuất nhiều trang thành một file PDF</li>
+      <li data-i18n="proF3">Vẫn chạy 100% offline, key được kiểm tra ngay trên máy</li>
+    </ul>
+    <label class="field" for="proKey">
+      <span data-i18n="proKeyLabel">License Key</span>
+      <input type="text" id="proKey" placeholder="LPR-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false">
+    </label>
+    <p class="note note-error" id="proMsg" aria-live="polite"></p>
+    <div class="row row-end">
+      <button class="btn btn-sm" id="proClose" type="button" data-i18n="proClose">Đóng</button>
+      <button class="btn btn-sm btn-primary" id="proActivate" type="submit" data-i18n="proActivate">Kích hoạt</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<input type="file" id="fileInput" accept="image/*" hidden>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

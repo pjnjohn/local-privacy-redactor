@@ -1,0 +1,9 @@
+# Đổi domain thì sửa dòng Sitemap bên dưới.
+# Lưu ý GitHub Pages dạng user.github.io/ten-repo/: robots.txt chỉ có hiệu lực ở gốc domain,
+# nên với project page hãy dùng custom domain hoặc đặt file này ở repo user.github.io.
+User-agent: *
+Allow: /
+Disallow: /models/
+Disallow: /vendor/
+
+Sitemap: https://pjnjohn.github.io/local-privacy-redactor/sitemap.xml
