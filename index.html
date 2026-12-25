@@ -69,8 +69,9 @@
     "isAccessibleForFree": true,
     "featureList": [
       "Che bằng ô đen hoặc làm mờ",
+      "Tự dò mặt, mã QR và số CCCD, số tài khoản ngay trên máy",
       "Watermark chữ chéo chống giả mạo",
-      "Tải ảnh PNG chất lượng gốc",
+      "Tải ảnh PNG, JPG, WebP, ICO, SVG",
       "Chạy offline sau lần mở đầu tiên"
     ],
     "offers": {
@@ -95,7 +96,7 @@
       {
         "@type": "Question",
         "name": "Có mất phí không?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Che ảnh, chèn watermark và tải PNG đều miễn phí. Bản Pro để xử lý hàng loạt và xuất PDF sẽ mở bán sau." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Che ảnh, chèn watermark, tự dò mặt, mã QR, dãy số và tải ảnh đều miễn phí. Bản Pro thêm xử lý nhiều ảnh cùng lúc, tải ZIP và xuất PDF; cần License Key, thông tin liên hệ ở cuối trang." }
       },
       {
         "@type": "Question",
@@ -231,19 +232,21 @@
           <span class="switch-track" aria-hidden="true"></span>
           <span data-i18n="wmToggle">Chèn chữ chéo phủ toàn ảnh</span>
         </label>
-        <label class="field" for="wmText">
-          <span data-i18n="wmText">Nội dung</span>
-          <input type="text" id="wmText" maxlength="80" autocomplete="off" spellcheck="false">
-        </label>
-        <div class="row">
-          <label class="field field-inline grow" for="wmOpacity">
-            <span data-i18n="wmOpacity">Độ đậm</span>
-            <input type="range" id="wmOpacity" min="5" max="80" step="1" value="28">
+        <div class="wm-options" id="wmOptions" hidden>
+          <label class="field" for="wmText">
+            <span data-i18n="wmText">Nội dung</span>
+            <input type="text" id="wmText" maxlength="80" autocomplete="off" spellcheck="false">
           </label>
-          <label class="field field-inline" for="wmColor">
-            <span data-i18n="wmColor">Màu chữ</span>
-            <input type="color" id="wmColor" value="#e5484d">
-          </label>
+          <div class="row">
+            <label class="field field-inline grow" for="wmOpacity">
+              <span data-i18n="wmOpacity">Độ đậm</span>
+              <input type="range" id="wmOpacity" min="5" max="80" step="1" value="28">
+            </label>
+            <label class="field field-inline" for="wmColor">
+              <span data-i18n="wmColor">Màu chữ</span>
+              <input type="color" id="wmColor" value="#e5484d">
+            </label>
+          </div>
         </div>
       </section>
 
@@ -308,7 +311,7 @@
           </div>
           <div class="pro-actions">
             <button class="btn btn-sm" id="btnApplyAll" type="button" disabled data-i18n="batchApply">Áp vùng che cho mọi ảnh</button>
-            <button class="btn btn-sm" id="btnAiAll" type="button" disabled data-i18n="batchAi">Dò mặt/QR mọi ảnh</button>
+            <button class="btn btn-sm" id="btnAiAll" type="button" disabled data-i18n="batchAi">Dò tự động mọi ảnh</button>
           </div>
           <label class="field field-inline" for="batchMaxKb">
             <span data-i18n="batchMaxKb">Giới hạn mỗi ảnh (KB)</span>
@@ -338,11 +341,11 @@
       </li>
       <li>
         <h3 data-i18n="how2T">Che và chèn watermark</h3>
-        <p data-i18n="how2D">Kéo để vẽ ô đen hoặc vùng làm mờ lên chỗ cần giấu. Bật watermark ghi rõ mục đích sử dụng.</p>
+        <p data-i18n="how2D">Kéo để vẽ ô đen hoặc vùng làm mờ, kéo góc để chỉnh, phóng to để che chi tiết nhỏ. Có nút tự dò mặt, mã QR và dãy số dài. Bật watermark ghi rõ mục đích sử dụng.</p>
       </li>
       <li>
         <h3 data-i18n="how3T">Tải về</h3>
-        <p data-i18n="how3D">Chọn PNG, JPG hay WebP rồi bấm tải. File được tạo ngay trên máy, có sẵn dung lượng ước tính.</p>
+        <p data-i18n="how3D">Chọn PNG, JPG, WebP, ICO hay SVG và kích thước rồi bấm tải. File được tạo ngay trên máy, có sẵn dung lượng ước tính.</p>
       </li>
     </ol>
   </section>
@@ -366,7 +369,7 @@
       </div>
       <div>
         <dt data-i18n="faq2Q">Có mất phí không?</dt>
-        <dd data-i18n="faq2A">Che ảnh, chèn watermark và tải PNG đều miễn phí. Bản Pro để xử lý hàng loạt và xuất PDF sẽ mở bán sau.</dd>
+        <dd data-i18n="faq2A">Che ảnh, chèn watermark, tự dò mặt, mã QR, dãy số và tải ảnh đều miễn phí. Bản Pro thêm xử lý nhiều ảnh cùng lúc, tải ZIP và xuất PDF; cần License Key, thông tin liên hệ ở cuối trang.</dd>
       </div>
       <div>
         <dt data-i18n="faq3Q">Ảnh CCCD, sao kê của tôi có bị lưu lại không?</dt>
