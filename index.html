@@ -167,6 +167,8 @@
         <canvas id="view"></canvas>
         <button class="del-chip" id="btnDelFloat" type="button" hidden data-i18n-attr="title:removeRegion;aria-label:removeRegion">×</button>
       </div>
+      <!-- Danh sách ảnh đang mở (bản Pro, từ 2 ảnh) -->
+      <div class="doc-strip" id="docStrip" hidden></div>
       <!-- Phóng to / thu nhỏ để che chính xác chi tiết nhỏ -->
       <div class="zoom-bar" id="zoomBar" hidden>
         <button class="zoom-btn" id="zoomOut" type="button" disabled data-i18n-attr="title:zoomOut;aria-label:zoomOut">−</button>
@@ -286,13 +288,34 @@
         <button class="btn btn-primary btn-block" id="btnExport" type="button" disabled>Tải ảnh PNG</button>
         <p class="note" id="expInfo" aria-live="polite" data-i18n="exportNote">Không kèm EXIF hay vị trí chụp.</p>
         <!-- Chỗ chờ tính năng Pro -->
-        <div class="pro-row">
+        <div class="pro-row" id="proRow">
           <span class="tag tag-pro">Pro</span>
           <span class="pro-text">
             <span data-i18n="proFeature">Xử lý hàng loạt &amp; Xuất PDF</span>
             <small data-i18n="proNote">Nén hàng loạt theo ngưỡng dung lượng hoặc kích thước</small>
           </span>
           <button class="btn btn-sm" id="btnPro" type="button" data-i18n="proOpen">Mở khóa</button>
+        </div>
+        <!-- Hiện thay cho hàng trên khi License Key hợp lệ -->
+        <div class="pro-panel" id="proPanel" hidden>
+          <div class="pro-head">
+            <span class="tag tag-pro">Pro</span>
+            <span class="pro-owner" id="proOwner"></span>
+            <button class="link-btn" id="btnProOff" type="button" data-i18n="proOff">Gỡ key</button>
+          </div>
+          <div class="pro-actions">
+            <button class="btn btn-sm" id="btnApplyAll" type="button" disabled data-i18n="batchApply">Áp vùng che cho mọi ảnh</button>
+            <button class="btn btn-sm" id="btnAiAll" type="button" disabled data-i18n="batchAi">Dò mặt/QR mọi ảnh</button>
+          </div>
+          <label class="field field-inline" for="batchMaxKb">
+            <span data-i18n="batchMaxKb">Giới hạn mỗi ảnh (KB)</span>
+            <input type="number" id="batchMaxKb" min="0" step="50" inputmode="numeric" data-i18n-attr="placeholder:batchMaxKbHint" placeholder="không giới hạn">
+          </label>
+          <div class="pro-actions">
+            <button class="btn btn-sm btn-primary" id="btnZip" type="button" disabled>ZIP</button>
+            <button class="btn btn-sm btn-primary" id="btnPdf" type="button" disabled>PDF</button>
+          </div>
+          <p class="note" id="batchStatus" aria-live="polite"></p>
         </div>
       </section>
 
@@ -363,7 +386,7 @@
 <dialog class="modal" id="proModal" aria-labelledby="proTitle">
   <form method="dialog" class="modal-body" id="proForm">
     <h2 id="proTitle"><span class="tag tag-pro">Pro</span> <span data-i18n="proTitle">Local Privacy Redactor Pro</span></h2>
-    <p data-i18n="proLead">Bản Pro đang được hoàn thiện. Khi mở bán, bạn nhập License Key tại đây để mở khóa:</p>
+    <p data-i18n="proLead">Nhập License Key để mở khóa trên máy này:</p>
     <ul class="pro-list">
       <li data-i18n="proF1">Che hàng loạt nhiều ảnh cùng lúc</li>
       <li data-i18n="proF2">Xuất nhiều trang thành một file PDF</li>
@@ -372,7 +395,7 @@
     </ul>
     <label class="field" for="proKey">
       <span data-i18n="proKeyLabel">License Key</span>
-      <input type="text" id="proKey" placeholder="LPR-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false">
+      <input type="text" id="proKey" placeholder="LPR1-…" autocomplete="off" spellcheck="false">
     </label>
     <p class="note note-error" id="proMsg" aria-live="polite"></p>
     <div class="row row-end">
@@ -383,7 +406,7 @@
 </dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-<input type="file" id="fileInput" accept="image/*" hidden>
+<input type="file" id="fileInput" accept="image/*" multiple hidden>
 
 <script type="module" src="app.js"></script>
 </body>
