@@ -167,7 +167,13 @@
         <canvas id="view"></canvas>
         <button class="del-chip" id="btnDelFloat" type="button" hidden data-i18n-attr="title:removeRegion;aria-label:removeRegion">×</button>
       </div>
-      <p class="stage-hint" id="stageHint" hidden data-i18n="stageHint">Kéo để vẽ vùng che • Chạm vào vùng để chọn, kéo vùng đang chọn để di chuyển</p>
+      <!-- Phóng to / thu nhỏ để che chính xác chi tiết nhỏ -->
+      <div class="zoom-bar" id="zoomBar" hidden>
+        <button class="zoom-btn" id="zoomOut" type="button" disabled data-i18n-attr="title:zoomOut;aria-label:zoomOut">−</button>
+        <button class="zoom-btn zoom-pct" id="zoomReset" type="button" data-i18n-attr="title:zoomReset;aria-label:zoomReset">100%</button>
+        <button class="zoom-btn" id="zoomIn" type="button" data-i18n-attr="title:zoomIn;aria-label:zoomIn">+</button>
+      </div>
+      <p class="stage-hint" id="stageHint" hidden data-i18n="stageHint">Kéo để vẽ vùng che • Chạm vùng để chọn, kéo góc để đổi cỡ • Chụm hai ngón hoặc Ctrl + lăn chuột để phóng to</p>
     </section>
 
     <!-- ===== Bảng điều khiển ===== -->
