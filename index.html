@@ -266,15 +266,16 @@
           <label class="field" for="expQuality">
             <span class="sr-only" data-i18n="expQuality">Chất lượng</span>
             <select id="expQuality" disabled>
-              <option value="0.6" data-i18n="q60">Chất lượng nhẹ (0.6)</option>
-              <option value="0.8" selected data-i18n="q80">Chất lượng vừa (0.8)</option>
-              <option value="0.92" data-i18n="q92">Chất lượng đẹp (0.92)</option>
+              <option value="" selected hidden data-i18n="qOrig">Chất lượng gốc</option>
+              <option value="0.6" data-i18n="q60">Chất lượng nhẹ 0.6</option>
+              <option value="0.8" data-i18n="q80">Chất lượng vừa 0.8</option>
+              <option value="0.92" data-i18n="q92">Chất lượng đẹp 0.92</option>
             </select>
           </label>
           <label class="field" for="expSize">
             <span class="sr-only" data-i18n="expSize">Kích thước</span>
             <select id="expSize">
-              <option value="orig" data-i18n="szOrig">Kích thước gốc (100%)</option>
+              <option value="orig" data-i18n="szOrig">Cỡ gốc (100%)</option>
               <option value="p75">75%</option>
               <option value="p50">50%</option>
               <option value="max1920" data-i18n="sz1920">Tối đa 1920px</option>
