@@ -71,6 +71,7 @@
       "Che bằng ô đen hoặc làm mờ",
       "Tự dò mặt, mã QR và số CCCD, số tài khoản ngay trên máy",
       "Watermark chữ chéo chống giả mạo",
+      "Mở file PDF, che từng trang",
       "Tải ảnh PNG, JPG, WebP, ICO, SVG",
       "Chạy offline sau lần mở đầu tiên"
     ],
@@ -154,10 +155,10 @@
           <rect x="34" y="31" width="12" height="3" rx="1.5" fill="currentColor" opacity=".45"/>
           <rect x="15" y="43" width="30" height="3" rx="1.5" fill="currentColor" opacity=".45"/>
         </svg>
-        <h2 class="dropzone-title" data-i18n="dropTitle">Kéo thả ảnh vào đây</h2>
-        <p class="dropzone-sub" data-i18n="dropSub">CCCD, hóa đơn, sao kê, phiếu xét nghiệm. Ảnh được xử lý ngay trên máy bạn.</p>
+        <h2 class="dropzone-title" data-i18n="dropTitle">Kéo thả ảnh hoặc PDF vào đây</h2>
+        <p class="dropzone-sub" data-i18n="dropSub">CCCD, hóa đơn, sao kê, phiếu xét nghiệm. File được xử lý ngay trên máy bạn.</p>
         <div class="dropzone-actions">
-          <button class="btn btn-primary" id="btnPick" type="button" data-i18n="pickFile">Chọn ảnh từ máy</button>
+          <button class="btn btn-primary" id="btnPick" type="button" data-i18n="pickFile">Chọn ảnh hoặc PDF</button>
           <button class="btn" id="btnDemo" type="button" data-i18n="useDemo">Dùng ảnh mẫu CCCD demo</button>
         </div>
         <p class="dropzone-tip" data-i18n="dropPaste">Hoặc dán ảnh bằng Ctrl+V</p>
@@ -398,7 +399,7 @@
     <p data-i18n="proLead">Nhập License Key để mở khóa trên máy này:</p>
     <ul class="pro-list">
       <li data-i18n="proF1">Che hàng loạt nhiều ảnh cùng lúc</li>
-      <li data-i18n="proF2">Xuất nhiều trang thành một file PDF</li>
+      <li data-i18n="proF2">Mở mọi trang của file PDF (tối đa 20 trang mỗi lần), che rồi xuất lại thành PDF</li>
       <li data-i18n="proF4">Nén hàng loạt theo ngưỡng dung lượng hoặc kích thước</li>
       <li data-i18n="proF3">Vẫn chạy 100% offline, key được kiểm tra ngay trên máy</li>
     </ul>
@@ -415,8 +416,48 @@
   </form>
 </dialog>
 
+<!-- ===== Chọn trang PDF ===== -->
+<dialog class="modal" id="pdfPickModal" aria-labelledby="pdfPickTitle">
+  <form method="dialog" class="modal-body">
+    <h2 id="pdfPickTitle" data-i18n="pdfPickTitle">Chọn trang PDF</h2>
+    <p class="note pdf-name" id="pdfPickName"></p>
+    <p id="pdfPickLead"></p>
+    <div class="pdf-preview" id="pdfPreview"></div>
+    <div class="pdf-nav">
+      <button class="btn btn-sm" id="pdfPrev" type="button" data-i18n-attr="aria-label:pdfPrev">‹</button>
+      <label class="field field-inline" for="pdfPageNo">
+        <span data-i18n="pdfPageLabel">Trang</span>
+        <input type="number" id="pdfPageNo" min="1" step="1" inputmode="numeric">
+        <span id="pdfTotal"></span>
+      </label>
+      <button class="btn btn-sm" id="pdfNext" type="button" data-i18n-attr="aria-label:pdfNext">›</button>
+    </div>
+    <div class="row row-end">
+      <button class="btn btn-sm" type="button" data-close data-i18n="pdfCancel">Hủy</button>
+      <button class="btn btn-sm btn-primary" id="pdfPickOk" type="submit" value="ok">Mở trang này</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ===== Mật khẩu PDF ===== -->
+<dialog class="modal" id="pdfPassModal" aria-labelledby="pdfPassTitle">
+  <form method="dialog" class="modal-body">
+    <h2 id="pdfPassTitle" data-i18n="pdfPassTitle">File PDF có mật khẩu</h2>
+    <p data-i18n="pdfPassLead">Mật khẩu chỉ dùng để mở file ngay trên máy này. File bạn tải về sau khi che sẽ không còn mật khẩu.</p>
+    <label class="field" for="pdfPass">
+      <span data-i18n="pdfPassLabel">Mật khẩu</span>
+      <input type="password" id="pdfPass" autocomplete="off">
+    </label>
+    <p class="note note-error" id="pdfPassMsg" aria-live="polite"></p>
+    <div class="row row-end">
+      <button class="btn btn-sm" type="button" data-close data-i18n="pdfCancel">Hủy</button>
+      <button class="btn btn-sm btn-primary" id="pdfPassOk" type="submit" value="ok" data-i18n="pdfPassOpen">Mở file</button>
+    </div>
+  </form>
+</dialog>
+
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-<input type="file" id="fileInput" accept="image/*" multiple hidden>
+<input type="file" id="fileInput" accept="image/*,application/pdf,.pdf" multiple hidden>
 
 <script type="module" src="app.js"></script>
 </body>
