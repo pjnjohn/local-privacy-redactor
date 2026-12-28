@@ -426,17 +426,18 @@
     <div class="pdf-preview" id="pdfPreview"></div>
     <div class="pdf-nav">
       <button class="btn btn-sm" id="pdfPrev" type="button" data-i18n-attr="aria-label:pdfPrev">‹</button>
-      <label class="field field-inline" for="pdfFrom">
-        <span id="pdfFromLabel">Trang</span>
-        <input type="number" id="pdfFrom" min="1" step="1" inputmode="numeric">
-      </label>
-      <label class="field field-inline" for="pdfTo" id="pdfToField">
-        <span data-i18n="pdfTo">đến trang</span>
-        <input type="number" id="pdfTo" min="1" step="1" inputmode="numeric">
+      <label class="field field-inline" for="pdfPageNo">
+        <span data-i18n="pdfPageLabel">Trang</span>
+        <input type="number" id="pdfPageNo" min="1" step="1" inputmode="numeric">
       </label>
       <span class="note" id="pdfTotal"></span>
       <button class="btn btn-sm" id="pdfNext" type="button" data-i18n-attr="aria-label:pdfNext">›</button>
+      <button class="btn btn-sm" id="pdfToggle" type="button">Thêm trang này</button>
     </div>
+    <label class="field" for="pdfList" id="pdfListField">
+      <span data-i18n="pdfListLabel">Các trang cần mở (ví dụ: 2, 5, 9 hoặc 4-6)</span>
+      <input type="text" id="pdfList" autocomplete="off" spellcheck="false">
+    </label>
     <p class="note" id="pdfPickMsg" aria-live="polite"></p>
     <div class="row row-end">
       <button class="btn btn-sm" type="button" data-close data-i18n="pdfCancel">Hủy</button>
