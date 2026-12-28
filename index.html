@@ -464,6 +464,20 @@
   </form>
 </dialog>
 
+<!-- ===== Đã tạo file: chỉ chỗ lưu (điện thoại) ===== -->
+<dialog class="modal" id="savedModal" aria-labelledby="savedTitle">
+  <div class="modal-body">
+    <h2 id="savedTitle"></h2>
+    <p class="note pdf-name" id="savedName"></p>
+    <p id="savedHint" aria-live="polite"></p>
+    <button class="btn btn-primary btn-block" id="savedShare" type="button"></button>
+    <div class="row row-end">
+      <button class="btn btn-sm" id="savedAgain" type="button"></button>
+      <button class="btn btn-sm" type="button" data-close data-i18n="proClose">Đóng</button>
+    </div>
+  </div>
+</dialog>
+
 <div class="loading" id="loading" role="status" hidden>
   <span class="spinner" aria-hidden="true"></span>
   <span class="loading-body">
