@@ -26,10 +26,10 @@
   <meta property="og:description" content="Che số CCCD, số tài khoản, khuôn mặt và mã QR ngay trong trình duyệt. Ảnh không rời khỏi máy bạn.">
   <meta property="og:url" content="https://pjnjohn.github.io/local-privacy-redactor/">
   <!-- og-image.png: ảnh 1200×630 hiện khi dán link. URL phải là URL tuyệt đối. -->
-  <meta property="og:image" content="https://pjnjohn.github.io/local-privacy-redactor/og-image.png">
+  <meta property="og:image" content="https://pjnjohn.github.io/local-privacy-redactor/og-image.png?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Local Privacy Redactor: che thông tin trên ảnh CCCD, chạy offline">
+  <meta property="og:image:alt" content="Local Privacy Redactor: ảnh CCCD mẫu đã che mặt, mã QR, số và có watermark, chạy offline">
   <meta property="og:locale" content="vi_VN">
   <meta property="og:locale:alternate" content="en_US">
 
@@ -37,8 +37,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Che thông tin nhạy cảm trên ảnh, 100% offline">
   <meta name="twitter:description" content="Che số CCCD, số tài khoản, khuôn mặt và mã QR ngay trong trình duyệt. Ảnh không rời khỏi máy bạn.">
-  <meta name="twitter:image" content="https://pjnjohn.github.io/local-privacy-redactor/og-image.png">
-  <meta name="twitter:image:alt" content="Local Privacy Redactor: che thông tin trên ảnh CCCD, chạy offline">
+  <meta name="twitter:image" content="https://pjnjohn.github.io/local-privacy-redactor/og-image.png?v=2">
+  <meta name="twitter:image:alt" content="Local Privacy Redactor: ảnh CCCD mẫu đã che mặt, mã QR, số và có watermark, chạy offline">
 
   <!-- ===== PWA ===== -->
   <link rel="manifest" href="manifest.json">
@@ -60,7 +60,7 @@
     "@type": "WebApplication",
     "name": "Local Privacy Redactor",
     "url": "https://pjnjohn.github.io/local-privacy-redactor/",
-    "image": "https://pjnjohn.github.io/local-privacy-redactor/og-image.png",
+    "image": "https://pjnjohn.github.io/local-privacy-redactor/og-image.png?v=2",
     "description": "Công cụ che thông tin nhạy cảm trên ảnh (CCCD, hóa đơn, sao kê ngân hàng, phiếu xét nghiệm) chạy offline ngay trên trình duyệt. Ảnh không được gửi lên máy chủ.",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Any",
@@ -319,8 +319,9 @@
           </div>
           <label class="field field-inline" for="batchMaxKb">
             <span data-i18n="batchMaxKb">Giới hạn mỗi ảnh (KB)</span>
-            <input type="number" id="batchMaxKb" min="0" step="50" inputmode="numeric" data-i18n-attr="placeholder:batchMaxKbHint" placeholder="không giới hạn">
+            <input type="number" id="batchMaxKb" min="0" step="50" inputmode="numeric" data-i18n-attr="placeholder:batchMaxKbHint" placeholder="VD: 1024" aria-describedby="batchMaxKbNote">
           </label>
+          <p class="note" id="batchMaxKbNote" data-i18n="batchMaxKbNote">Để trống = không giới hạn. 1024 KB = 1 MB.</p>
           <div class="pro-actions">
             <button class="btn btn-sm btn-primary" id="btnZip" type="button" disabled>ZIP</button>
             <button class="btn btn-sm btn-primary" id="btnPdf" type="button" disabled>PDF</button>
