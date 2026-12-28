@@ -464,6 +464,14 @@
   </form>
 </dialog>
 
+<div class="loading" id="loading" role="status" hidden>
+  <span class="spinner" aria-hidden="true"></span>
+  <span class="loading-body">
+    <span class="loading-line"><span id="loadingText"></span><span id="loadingPct" aria-hidden="true"></span></span>
+    <span class="loading-bar" id="loadingBar"><span id="loadingFill"></span></span>
+  </span>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <input type="file" id="fileInput" accept="image/*,application/pdf,.pdf" multiple hidden>
 
