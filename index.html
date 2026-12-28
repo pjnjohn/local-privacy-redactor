@@ -185,8 +185,9 @@
       <section class="group">
         <h2 class="sr-only" data-i18n="secImage">Ảnh</h2>
         <div class="row">
-          <button class="btn btn-sm grow" id="btnPick2" type="button" data-i18n="changeImage">Chọn ảnh khác</button>
-          <button class="btn btn-sm grow" id="btnDemo2" type="button" data-i18n="demoShort">Ảnh mẫu CCCD</button>
+          <button class="btn btn-sm grow" id="btnPick2" type="button">Chọn ảnh hoặc PDF</button>
+          <button class="btn btn-sm grow" id="btnDemo2" type="button" data-i18n="demoShort">Ảnh mẫu</button>
+          <button class="btn btn-sm grow" id="btnClose" type="button" hidden>Đóng ảnh</button>
         </div>
       </section>
 
@@ -425,13 +426,18 @@
     <div class="pdf-preview" id="pdfPreview"></div>
     <div class="pdf-nav">
       <button class="btn btn-sm" id="pdfPrev" type="button" data-i18n-attr="aria-label:pdfPrev">‹</button>
-      <label class="field field-inline" for="pdfPageNo">
-        <span data-i18n="pdfPageLabel">Trang</span>
-        <input type="number" id="pdfPageNo" min="1" step="1" inputmode="numeric">
-        <span id="pdfTotal"></span>
+      <label class="field field-inline" for="pdfFrom">
+        <span id="pdfFromLabel">Trang</span>
+        <input type="number" id="pdfFrom" min="1" step="1" inputmode="numeric">
       </label>
+      <label class="field field-inline" for="pdfTo" id="pdfToField">
+        <span data-i18n="pdfTo">đến trang</span>
+        <input type="number" id="pdfTo" min="1" step="1" inputmode="numeric">
+      </label>
+      <span class="note" id="pdfTotal"></span>
       <button class="btn btn-sm" id="pdfNext" type="button" data-i18n-attr="aria-label:pdfNext">›</button>
     </div>
+    <p class="note" id="pdfPickMsg" aria-live="polite"></p>
     <div class="row row-end">
       <button class="btn btn-sm" type="button" data-close data-i18n="pdfCancel">Hủy</button>
       <button class="btn btn-sm btn-primary" id="pdfPickOk" type="submit" value="ok">Mở trang này</button>
