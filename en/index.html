@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en" data-page-lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <!-- Chặn mọi kết nối ra ngoài domain này: ảnh không thể bị gửi đi đâu khác -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+
+  <!-- ===== SEO ===== -->
+  <!-- Đổi domain: thay mọi "https://pjnjohn.github.io/local-privacy-redactor" trong index.html, robots.txt -->
+  <title>Redact Images and PDFs Offline, No Upload | Local Privacy Redactor</title>
+  <meta name="description" content="Black out ID numbers, account numbers, faces and QR codes in photos and PDF statements, right in your browser. Works offline, files never leave your device. Free.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://pjnjohn.github.io/local-privacy-redactor/en/">
+  <!-- Bản tiếng Anh /en/ do tools/build-pages.mjs dựng từ file này khi build -->
+  <link rel="alternate" hreflang="vi" href="https://pjnjohn.github.io/local-privacy-redactor/">
+  <link rel="alternate" hreflang="en" href="https://pjnjohn.github.io/local-privacy-redactor/en/">
+  <link rel="alternate" hreflang="x-default" href="https://pjnjohn.github.io/local-privacy-redactor/en/">
+
+  <!-- ===== Open Graph (Facebook, Zalo, Reddit) ===== -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Local Privacy Redactor">
+  <meta property="og:title" content="Redact images and PDFs offline, no upload">
+  <meta property="og:description" content="Black out ID numbers, account numbers, faces and QR codes in photos and PDF statements, right in your browser. Works offline, files never leave your device. Free.">
+  <meta property="og:url" content="https://pjnjohn.github.io/local-privacy-redactor/en/">
+  <!-- og-image.png: ảnh 1200×630 hiện khi dán link. URL phải là URL tuyệt đối. -->
+  <meta property="og:image" content="https://pjnjohn.github.io/local-privacy-redactor/og-image.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Local Privacy Redactor: sample ID card with face, QR code and numbers covered, plus a watermark, working offline">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="vi_VN">
+
+  <!-- ===== Twitter / X ===== -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Redact images and PDFs offline, no upload">
+  <meta name="twitter:description" content="Black out ID numbers, account numbers, faces and QR codes in photos and PDF statements, right in your browser. Works offline, files never leave your device. Free.">
+  <meta name="twitter:image" content="https://pjnjohn.github.io/local-privacy-redactor/og-image.png?v=2">
+  <meta name="twitter:image:alt" content="Local Privacy Redactor: sample ID card with face, QR code and numbers covered, plus a watermark, working offline">
+
+  <!-- ===== PWA ===== -->
+  <link rel="manifest" href="../manifest.json">
+  <meta name="theme-color" content="#171b24">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Redactor">
+
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../boot.js"></script>
+
+  <!-- ===== Structured data. Bản tiếng Anh được seo.js ghi đè khi mở ?lang=en ===== -->
+  <script type="application/ld+json" id="ldApp">{"@context":"https://schema.org","@type":"WebApplication","name":"Local Privacy Redactor","url":"https://pjnjohn.github.io/local-privacy-redactor/en/","image":"https://pjnjohn.github.io/local-privacy-redactor/og-image.png?v=2","description":"A tool for redacting sensitive information in images (ID cards, invoices, bank statements, lab results) that runs offline in the browser. Images are never uploaded to a server.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"A modern browser with Canvas and Service Worker support","inLanguage":["vi","en"],"isAccessibleForFree":true,"featureList":["Black box or blur","On-device detection of faces, QR codes, ID and account numbers","Diagonal purpose watermark","Open PDF files and redact each page","Save as PNG, JPG, WebP, ICO or SVG","Works offline after the first visit"],"offers":{"@type":"Offer","name":"Free plan","price":"0","priceCurrency":"VND","description":"Redaction, watermarking and PNG download are free. Pro (batch processing, PDF export) needs a license key."}}</script>
+  <script type="application/ld+json" id="ldFaq">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Do I need to install anything?","acceptedAnswer":{"@type":"Answer","text":"No. Open the page and start. If you like, press Install app to add it to your home screen and open it without a connection."}},{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Redaction, watermarking, finding faces, QR codes and numbers, and downloading are free. Pro adds working on many images at once, ZIP download and PDF export; it needs a License Key, contact details are at the bottom of the page."}},{"@type":"Question","name":"Are my ID or bank statement images stored anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The image lives only in the memory of the open tab and is gone when you close it. There is no server to receive images, and the page does not write them to browser storage."}},{"@type":"Question","name":"Does it really work offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. After the first visit the whole interface is saved on your device. Turn off Wi-Fi and reload, redaction and export still work."}}]}</script>
+</head>
+<body>
+
+<div class="app" id="app">
+  <!-- ===== Header ===== -->
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-logo" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="5" y="3" width="22" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>
+        <rect x="9" y="9" width="14" height="4" rx="1" class="logo-bar"/>
+        <rect x="9" y="16" width="9" height="2" rx="1" fill="currentColor" opacity=".55"/>
+        <rect x="9" y="21" width="12" height="2" rx="1" fill="currentColor" opacity=".55"/>
+      </svg>
+      <h1 class="brand-name">Local Privacy Redactor</h1>
+    </div>
+
+    <div class="offline-badge" id="offlineBadge">
+      <span class="dot" aria-hidden="true"></span>
+      <span data-i18n="badgeOffline">100% Offline • Images never leave your device</span>
+    </div>
+
+    <div class="top-actions">
+      <button class="btn btn-ghost btn-sm" id="btnInstall" type="button" hidden data-i18n="install">Install app</button>
+      <button class="btn btn-ghost btn-sm btn-lang" id="btnLang" type="button" data-i18n-attr="title:langSwitch;aria-label:langSwitch" title="Chuyển sang tiếng Việt" aria-label="Chuyển sang tiếng Việt">EN</button>
+      <button class="btn btn-ghost btn-sm btn-icon" id="btnTheme" type="button" data-i18n-attr="title:themeSwitch;aria-label:themeSwitch" title="Toggle light/dark theme" aria-label="Toggle light/dark theme">
+        <svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+        <svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== Khung thao tác chính ===== -->
+  <main class="workspace">
+    <section class="stage" id="stage" aria-label="Canvas">
+      <!-- Trạng thái chưa có ảnh -->
+      <div class="dropzone" id="dropzone">
+        <svg class="dropzone-art" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="8" y="12" width="48" height="40" rx="6" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <rect x="15" y="21" width="14" height="16" rx="2" fill="currentColor" opacity=".35"/>
+          <rect x="34" y="22" width="16" height="5" rx="1.5" class="logo-bar"/>
+          <rect x="34" y="31" width="12" height="3" rx="1.5" fill="currentColor" opacity=".45"/>
+          <rect x="15" y="43" width="30" height="3" rx="1.5" fill="currentColor" opacity=".45"/>
+        </svg>
+        <h2 class="dropzone-title" data-i18n="dropTitle">Drop an image or PDF here</h2>
+        <p class="dropzone-sub" data-i18n="dropSub">ID cards, invoices, bank statements, lab results. Everything is processed on your device.</p>
+        <div class="dropzone-actions">
+          <button class="btn btn-primary" id="btnPick" type="button" data-i18n="pickFile">Choose image or PDF</button>
+          <button class="btn" id="btnDemo" type="button" data-i18n="useDemo">Use the demo ID card</button>
+        </div>
+        <p class="dropzone-tip" data-i18n="dropPaste">Or paste an image with Ctrl+V</p>
+      </div>
+
+      <!-- Canvas hiển thị + nút xóa nổi trên vùng đang chọn -->
+      <div class="canvas-wrap" id="canvasWrap" hidden>
+        <canvas id="view"></canvas>
+        <button class="del-chip" id="btnDelFloat" type="button" hidden data-i18n-attr="title:removeRegion;aria-label:removeRegion" title="Delete this region" aria-label="Delete this region">×</button>
+      </div>
+      <!-- Danh sách ảnh đang mở (bản Pro, từ 2 ảnh) -->
+      <div class="doc-strip" id="docStrip" hidden></div>
+      <!-- Phóng to / thu nhỏ để che chính xác chi tiết nhỏ -->
+      <div class="zoom-bar" id="zoomBar" hidden>
+        <button class="zoom-btn" id="zoomOut" type="button" disabled data-i18n-attr="title:zoomOut;aria-label:zoomOut" title="Zoom out" aria-label="Zoom out">−</button>
+        <button class="zoom-btn zoom-pct" id="zoomReset" type="button" data-i18n-attr="title:zoomReset;aria-label:zoomReset" title="Fit to frame" aria-label="Fit to frame">100%</button>
+        <button class="zoom-btn" id="zoomIn" type="button" data-i18n-attr="title:zoomIn;aria-label:zoomIn" title="Zoom in" aria-label="Zoom in">+</button>
+      </div>
+      <p class="stage-hint" id="stageHint" hidden data-i18n="stageHint">Drag to draw a redaction • Tap a region to select it, drag a corner to resize, arrow keys to nudge • Pinch or Ctrl + scroll to zoom</p>
+    </section>
+
+    <!-- ===== Bảng điều khiển ===== -->
+    <aside class="panel" id="panel">
+      <section class="group">
+        <h2 class="sr-only" data-i18n="secImage">Image</h2>
+        <div class="row">
+          <button class="btn btn-sm grow" id="btnPick2" type="button">Chọn ảnh hoặc PDF</button>
+          <button class="btn btn-sm grow" id="btnDemo2" type="button" data-i18n="demoShort">Sample ID</button>
+          <button class="btn btn-sm grow" id="btnClose" type="button" hidden>Đóng ảnh</button>
+        </div>
+      </section>
+
+      <section class="group">
+        <h2 class="group-title" data-i18n="secRedact">Redactions</h2>
+        <div class="segmented" role="radiogroup" aria-labelledby="lblTool">
+          <span id="lblTool" class="sr-only" data-i18n="secRedact">Redactions</span>
+          <button class="seg is-active" id="toolBlackout" type="button" role="radio" aria-checked="true" data-tool="blackout">
+            <span class="swatch swatch-black" aria-hidden="true"></span><span data-i18n="toolBlackout">Blackout</span>
+          </button>
+          <button class="seg" id="toolBlur" type="button" role="radio" aria-checked="false" data-tool="blur">
+            <span class="swatch swatch-blur" aria-hidden="true"></span><span data-i18n="toolBlur">Blur</span>
+          </button>
+        </div>
+        <label class="field field-inline" for="blurStrength">
+          <span data-i18n="blurStrength">Blur strength</span>
+          <input type="range" id="blurStrength" min="6" max="40" step="1" value="20">
+        </label>
+        <div class="row">
+          <button class="btn btn-sm grow" id="btnUndo" type="button" disabled data-i18n="undo">Undo</button>
+          <button class="btn btn-sm grow" id="btnDelete" type="button" disabled data-i18n="deleteSel">Delete</button>
+          <button class="btn btn-sm grow btn-danger" id="btnClear" type="button" disabled data-i18n="clearAll">Clear all</button>
+        </div>
+        <ul class="chips" id="regionList" aria-live="polite"></ul>
+        <p class="note" data-i18n="blurNote">Blackout for numbers and text, blur for faces.</p>
+      </section>
+
+      <section class="group">
+        <h2 class="group-title"><span data-i18n="secAI">Auto-detect</span> <span class="tag">Beta</span></h2>
+        <div class="ai-actions">
+          <button class="btn btn-sm" id="btnAI" type="button" data-i18n="aiButton">Find faces/QR</button>
+          <button class="btn btn-sm" id="btnOCR" type="button" data-i18n="ocrButton">Find ID/account numbers</button>
+        </div>
+        <div class="progress" id="aiProgress" hidden role="progressbar" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-bar" id="aiProgressBar"></div>
+        </div>
+        <p class="note" id="aiStatus" aria-live="polite" data-i18n="aiIdle">First use needs a connection to download the detectors (faces/QR 0.2 MB, numbers 7 MB). After that they run offline.</p>
+      </section>
+
+      <section class="group">
+        <h2 class="group-title" data-i18n="secWatermark">Anti-forgery watermark</h2>
+        <label class="switch" for="wmOn">
+          <input type="checkbox" id="wmOn">
+          <span class="switch-track" aria-hidden="true"></span>
+          <span data-i18n="wmToggle">Tile diagonal text over the image</span>
+        </label>
+        <div class="wm-options" id="wmOptions" hidden>
+          <label class="field" for="wmText">
+            <span data-i18n="wmText">Text</span>
+            <input type="text" id="wmText" maxlength="80" autocomplete="off" spellcheck="false">
+          </label>
+          <div class="row">
+            <label class="field field-inline grow" for="wmOpacity">
+              <span data-i18n="wmOpacity">Opacity</span>
+              <input type="range" id="wmOpacity" min="5" max="80" step="1" value="28">
+            </label>
+            <label class="field field-inline" for="wmColor">
+              <span data-i18n="wmColor">Colour</span>
+              <input type="color" id="wmColor" value="#e5484d">
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="group">
+        <h2 class="group-title" data-i18n="secExport">Export</h2>
+        <div class="exp-grid">
+          <label class="field" for="expFormat">
+            <span class="sr-only" data-i18n="expFormat">Format</span>
+            <select id="expFormat">
+              <option value="png" data-i18n="fmtPng">PNG (Original)</option>
+              <option value="jpg" data-i18n="fmtJpg">JPG (Small file)</option>
+              <option value="webp" data-i18n="fmtWebp">WebP</option>
+              <option value="ico" data-i18n="fmtIco">ICO (icon)</option>
+              <option value="svg" data-i18n="fmtSvg">SVG (embedded)</option>
+            </select>
+          </label>
+          <label class="field" for="expQuality">
+            <span class="sr-only" data-i18n="expQuality">Quality</span>
+            <select id="expQuality" disabled>
+              <option value="" selected hidden data-i18n="qOrig">Original quality</option>
+              <option value="0.6" data-i18n="q60">Quality: light 0.6</option>
+              <option value="0.8" data-i18n="q80">Quality: medium 0.8</option>
+              <option value="0.92" data-i18n="q92">Quality: fine 0.92</option>
+            </select>
+          </label>
+          <label class="field" for="expSize">
+            <span class="sr-only" data-i18n="expSize">Size</span>
+            <select id="expSize">
+              <option value="orig" data-i18n="szOrig">Original size (100%)</option>
+              <option value="p75">75%</option>
+              <option value="p50">50%</option>
+              <option value="max1920" data-i18n="sz1920">Max 1920px</option>
+              <option value="max1280" data-i18n="sz1280">Max 1280px</option>
+              <option value="custom" data-i18n="szCustom">Enter a width…</option>
+            </select>
+          </label>
+          <label class="field" for="expWidth" id="expWidthField" hidden>
+            <span class="sr-only" data-i18n="expWidth">Width (px)</span>
+            <span class="exp-width">
+              <input type="number" id="expWidth" min="16" step="1" inputmode="numeric">
+              <svg class="exp-lock" viewBox="0 0 24 24" role="img" data-i18n-attr="aria-label:expLocked" aria-label="Aspect ratio locked, height is calculated"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zm2 0h6V7a3 3 0 0 0-6 0z" fill="currentColor"/></svg>
+              <span id="expHeight"></span>
+            </span>
+          </label>
+        </div>
+        <button class="btn btn-primary btn-block" id="btnExport" type="button" disabled>Tải ảnh PNG</button>
+        <p class="note" id="expInfo" aria-live="polite" data-i18n="exportNote">No EXIF or location data.</p>
+        <!-- Chỗ chờ tính năng Pro -->
+        <div class="pro-row" id="proRow">
+          <span class="tag tag-pro">Pro</span>
+          <span class="pro-text">
+            <span data-i18n="proFeature">Batch processing &amp; PDF export</span>
+            <small id="proNote" data-i18n="proNote">Batch compression to a target file size or dimensions</small>
+          </span>
+          <button class="btn btn-sm" id="btnPro" type="button" data-i18n="proOpen">Unlock</button>
+        </div>
+        <!-- Hiện thay cho hàng trên khi License Key hợp lệ -->
+        <div class="pro-panel" id="proPanel" hidden>
+          <div class="pro-head">
+            <span class="tag tag-pro">Pro</span>
+            <span class="pro-owner" id="proOwner"></span>
+            <button class="link-btn" id="btnProChange" type="button" data-i18n="proChange">Change key</button>
+            <button class="link-btn" id="btnProOff" type="button" data-i18n="proOff">Remove key</button>
+          </div>
+          <div class="pro-actions">
+            <button class="btn btn-sm" id="btnApplyAll" type="button" disabled data-i18n="batchApply">Copy redactions to all</button>
+            <button class="btn btn-sm" id="btnAiAll" type="button" disabled data-i18n="batchAi">Auto-detect in all</button>
+          </div>
+          <label class="field field-inline" for="batchMaxKb">
+            <span data-i18n="batchMaxKb">Limit per image (KB)</span>
+            <input type="number" id="batchMaxKb" min="0" step="50" inputmode="numeric" data-i18n-attr="placeholder:batchMaxKbHint" placeholder="e.g. 1024" aria-describedby="batchMaxKbNote">
+          </label>
+          <p class="note" id="batchMaxKbNote" data-i18n="batchMaxKbNote">Empty = no limit. 1024 KB = 1 MB.</p>
+          <div class="pro-actions">
+            <button class="btn btn-sm btn-primary" id="btnZip" type="button" disabled>ZIP</button>
+            <button class="btn btn-sm btn-primary" id="btnPdf" type="button" disabled>PDF</button>
+          </div>
+          <p class="note" id="batchStatus" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <p class="panel-foot" id="swState" aria-live="polite"></p>
+    </aside>
+  </main>
+</div>
+
+<!-- ===== Nội dung giới thiệu (nằm dưới khung app, không che workspace) ===== -->
+<div class="landing">
+  <section class="land-block" aria-labelledby="howTitle">
+    <h2 id="howTitle" data-i18n="howTitle">How it works</h2>
+    <ol class="steps">
+      <li>
+        <h3 data-i18n="how1T">Drop an image</h3>
+        <p data-i18n="how1D">Drop an ID card, invoice or bank statement into the frame above, or choose a file.</p>
+      </li>
+      <li>
+        <h3 data-i18n="how2T">Redact and watermark</h3>
+        <p data-i18n="how2D">Drag to draw a blackout or blur, drag a corner to adjust, zoom in for small details. One click finds faces, QR codes and long numbers. Add a watermark stating what the copy is for.</p>
+      </li>
+      <li>
+        <h3 data-i18n="how3T">Download</h3>
+        <p data-i18n="how3D">Pick PNG, JPG, WebP, ICO or SVG and a size, then download. The file is created on your device, with the size shown up front.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="land-block" aria-labelledby="safeTitle">
+    <h2 id="safeTitle" data-i18n="safeTitle">Why this is safer than online redaction sites</h2>
+    <p data-i18n="safeP1">Many online tools upload your image to a server for processing. Here everything runs on a canvas inside your browser, and the page blocks every connection to other domains. You do not have to take our word for it, check for yourself:</p>
+    <ol class="checks">
+      <li data-i18n="safeS1">Press F12 to open DevTools and pick the Network tab.</li>
+      <li data-i18n="safeS2">Open an image, draw a redaction and download it. No request in the list carries your image.</li>
+      <li data-i18n="safeS3">Choose Offline in the Network tab, or turn off Wi-Fi, and do it again. Everything still works.</li>
+    </ol>
+  </section>
+
+  <section class="land-block" aria-labelledby="faqTitle">
+    <h2 id="faqTitle" data-i18n="faqTitle">Frequently asked questions</h2>
+    <dl class="faq">
+      <div>
+        <dt data-i18n="faq1Q">Do I need to install anything?</dt>
+        <dd data-i18n="faq1A">No. Open the page and start. If you like, press Install app to add it to your home screen and open it without a connection.</dd>
+      </div>
+      <div>
+        <dt data-i18n="faq2Q">Is it free?</dt>
+        <dd data-i18n="faq2A">Redaction, watermarking, finding faces, QR codes and numbers, and downloading are free. Pro adds working on many images at once, ZIP download and PDF export; it needs a License Key, contact details are at the bottom of the page.</dd>
+      </div>
+      <div>
+        <dt data-i18n="faq3Q">Are my ID or bank statement images stored anywhere?</dt>
+        <dd data-i18n="faq3A">No. The image lives only in the memory of the open tab and is gone when you close it. There is no server to receive images, and the page does not write them to browser storage.</dd>
+      </div>
+      <div>
+        <dt data-i18n="faq4Q">Does it really work offline?</dt>
+        <dd data-i18n="faq4A">Yes. After the first visit the whole interface is saved on your device. Turn off Wi-Fi and reload, redaction and export still work.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <!-- Link cả hai ngôn ngữ, CSS chỉ hiện đúng ngôn ngữ đang dùng -->
+  <section class="land-block" aria-labelledby="guidesTitle">
+    <h2 id="guidesTitle" data-i18n="guidesTitle">Guides</h2>
+    <ul class="guide-links only-vi">
+      <li><a href="../huong-dan/che-so-cccd/">Cách che số CCCD, mã QR trước khi gửi ảnh qua Zalo</a></li>
+      <li><a href="../huong-dan/che-sao-ke-pdf/">Cách che thông tin trên sao kê ngân hàng PDF</a></li>
+    </ul>
+    <ul class="guide-links only-en" lang="en">
+      <li><a href="../en/redact-id-card-photo/">How to Redact an ID Card Photo Before Sending It</a></li>
+      <li><a href="../en/redact-bank-statement-pdf/">How to Redact a Bank Statement PDF Without Uploading It</a></li>
+    </ul>
+  </section>
+
+  <footer class="land-foot">
+    <span>Local Privacy Redactor · <a href="https://pjnjohn.github.io/">Trung · Kỹ sư AI</a></span>
+    <span class="contact-line"><span data-i18n="contactLabel">Contact, feedback, buy Pro:</span> <a href="https://zalo.me/0344619933" target="_blank" rel="noopener">Zalo 0344 619 933</a> · <a href="tel:+84344619933" data-i18n="contactCall">Call</a> · <a href="https://pjnjohn.github.io/#lien-he" target="_blank" rel="noopener" data-i18n="contactSite">Contact page</a></span>
+    <span data-i18n="badgeOffline">100% Offline • Images never leave your device</span>
+  </footer>
+</div>
+
+<!-- ===== Modal License Key (Pro) ===== -->
+<dialog class="modal" id="proModal" aria-labelledby="proTitle">
+  <form method="dialog" class="modal-body" id="proForm">
+    <h2 id="proTitle"><span class="tag tag-pro">Pro</span> <span data-i18n="proTitle">Local Privacy Redactor Pro</span></h2>
+    <p data-i18n="proLead">Enter your License Key to unlock on this device:</p>
+    <ul class="pro-list">
+      <li data-i18n="proF1">Open many images at once, copy redactions to all of them, download one ZIP</li>
+      <li data-i18n="proF2">Open every page of a PDF (up to 20 at a time), redact and export back to PDF</li>
+      <li data-i18n="proF4">Batch compression to a target file size or dimensions</li>
+      <li data-i18n="proF3">Still 100% offline, the key is verified on your device</li>
+    </ul>
+    <label class="field" for="proKey">
+      <span data-i18n="proKeyLabel">License Key</span>
+      <input type="text" id="proKey" placeholder="LPR1-…" autocomplete="off" spellcheck="false">
+    </label>
+    <p class="note note-error" id="proMsg" aria-live="polite"></p>
+    <p class="note contact-line"><span data-i18n="proContact">No key yet? Contact Trung to buy one:</span> <a href="https://zalo.me/0344619933" target="_blank" rel="noopener">Zalo 0344 619 933</a> · <a href="tel:+84344619933" data-i18n="contactCall">Call</a> · <a href="https://pjnjohn.github.io/#lien-he" target="_blank" rel="noopener" data-i18n="contactSite">Contact page</a></p>
+    <div class="row row-end">
+      <button class="btn btn-sm" id="proClose" type="button" data-i18n="proClose">Close</button>
+      <button class="btn btn-sm btn-primary" id="proActivate" type="submit" data-i18n="proActivate">Activate</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ===== Chọn trang PDF ===== -->
+<dialog class="modal" id="pdfPickModal" aria-labelledby="pdfPickTitle">
+  <form method="dialog" class="modal-body">
+    <h2 id="pdfPickTitle" data-i18n="pdfPickTitle">Choose a PDF page</h2>
+    <p class="note pdf-name" id="pdfPickName"></p>
+    <p id="pdfPickLead"></p>
+    <div class="pdf-preview" id="pdfPreview"></div>
+    <div class="pdf-nav">
+      <button class="btn btn-sm" id="pdfPrev" type="button" data-i18n-attr="aria-label:pdfPrev" aria-label="Previous page">‹</button>
+      <label class="field field-inline" for="pdfPageNo">
+        <span data-i18n="pdfPageLabel">Page</span>
+        <input type="number" id="pdfPageNo" min="1" step="1" inputmode="numeric">
+      </label>
+      <span class="note" id="pdfTotal"></span>
+      <button class="btn btn-sm" id="pdfNext" type="button" data-i18n-attr="aria-label:pdfNext" aria-label="Next page">›</button>
+      <button class="btn btn-sm" id="pdfToggle" type="button">Thêm trang này</button>
+    </div>
+    <label class="field" for="pdfList" id="pdfListField">
+      <span data-i18n="pdfListLabel">Pages to open (for example: 2, 5, 9 or 4-6)</span>
+      <input type="text" id="pdfList" autocomplete="off" spellcheck="false">
+    </label>
+    <p class="note" id="pdfPickMsg" aria-live="polite"></p>
+    <div class="row row-end">
+      <button class="btn btn-sm" type="button" data-close data-i18n="pdfCancel">Cancel</button>
+      <button class="btn btn-sm btn-primary" id="pdfPickOk" type="submit" value="ok">Mở trang này</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ===== Mật khẩu PDF ===== -->
+<dialog class="modal" id="pdfPassModal" aria-labelledby="pdfPassTitle">
+  <form method="dialog" class="modal-body">
+    <h2 id="pdfPassTitle" data-i18n="pdfPassTitle">This PDF has a password</h2>
+    <p data-i18n="pdfPassLead">The password is used only to open the file on this device. The redacted file you download will not have a password.</p>
+    <label class="field" for="pdfPass">
+      <span data-i18n="pdfPassLabel">Password</span>
+      <input type="password" id="pdfPass" autocomplete="off">
+    </label>
+    <p class="note note-error" id="pdfPassMsg" aria-live="polite"></p>
+    <div class="row row-end">
+      <button class="btn btn-sm" type="button" data-close data-i18n="pdfCancel">Cancel</button>
+      <button class="btn btn-sm btn-primary" id="pdfPassOk" type="submit" value="ok" data-i18n="pdfPassOpen">Open file</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ===== Đã tạo file: chỉ chỗ lưu (điện thoại) ===== -->
+<dialog class="modal" id="savedModal" aria-labelledby="savedTitle">
+  <div class="modal-body">
+    <h2 id="savedTitle"></h2>
+    <p class="note pdf-name" id="savedName"></p>
+    <p id="savedHint" aria-live="polite"></p>
+    <button class="btn btn-primary btn-block" id="savedShare" type="button"></button>
+    <div class="row row-end">
+      <button class="btn btn-sm" id="savedAgain" type="button"></button>
+      <button class="btn btn-sm" type="button" data-close data-i18n="proClose">Close</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="loading" id="loading" role="status" hidden>
+  <span class="spinner" aria-hidden="true"></span>
+  <span class="loading-body">
+    <span class="loading-line"><span id="loadingText"></span><span id="loadingPct" aria-hidden="true"></span></span>
+    <span class="loading-bar" id="loadingBar"><span id="loadingFill"></span></span>
+  </span>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<input type="file" id="fileInput" accept="image/*,application/pdf,.pdf" multiple hidden>
+
+<script type="module" src="../app.js"></script>
+</body>
+</html>

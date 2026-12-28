@@ -1,19 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Cập nhật <lastmod> mỗi lần sửa nội dung. -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url>
-    <loc>https://pjnjohn.github.io/local-privacy-redactor/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://pjnjohn.github.io/local-privacy-redactor/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pjnjohn.github.io/local-privacy-redactor/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pjnjohn.github.io/local-privacy-redactor/"/>
-  </url>
-  <url>
-    <loc>https://pjnjohn.github.io/local-privacy-redactor/?lang=en</loc>
-    <lastmod>2026-12-25</lastmod>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://pjnjohn.github.io/local-privacy-redactor/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pjnjohn.github.io/local-privacy-redactor/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pjnjohn.github.io/local-privacy-redactor/"/>
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url><loc>https://pjnjohn.github.io/local-privacy-redactor/</loc><lastmod>2026-12-28</lastmod><xhtml:link rel="alternate" hreflang="vi" href="https://pjnjohn.github.io/local-privacy-redactor/"/><xhtml:link rel="alternate" hreflang="en" href="https://pjnjohn.github.io/local-privacy-redactor/en/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://pjnjohn.github.io/local-privacy-redactor/en/"/></url>
+<url><loc>https://pjnjohn.github.io/local-privacy-redactor/en/</loc><lastmod>2026-12-28</lastmod><xhtml:link rel="alternate" hreflang="vi" href="https://pjnjohn.github.io/local-privacy-redactor/"/><xhtml:link rel="alternate" hreflang="en" href="https://pjnjohn.github.io/local-privacy-redactor/en/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://pjnjohn.github.io/local-privacy-redactor/en/"/></url>
+<url><loc>https://pjnjohn.github.io/local-privacy-redactor/huong-dan/che-so-cccd/</loc><lastmod>2026-12-28</lastmod><xhtml:link rel="alternate" hreflang="vi" href="https://pjnjohn.github.io/local-privacy-redactor/huong-dan/che-so-cccd/"/><xhtml:link rel="alternate" hreflang="en" href="https://pjnjohn.github.io/local-privacy-redactor/en/redact-id-card-photo/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://pjnjohn.github.io/local-privacy-redactor/en/redact-id-card-photo/"/></url>
+<url><loc>https://pjnjohn.github.io/local-privacy-redactor/en/redact-id-card-photo/</loc><lastmod>2026-12-28</lastmod><xhtml:link rel="alternate" hreflang="vi" href="https://pjnjohn.github.io/local-privacy-redactor/huong-dan/che-so-cccd/"/><xhtml:link rel="alternate" hreflang="en" href="https://pjnjohn.github.io/local-privacy-redactor/en/redact-id-card-photo/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://pjnjohn.github.io/local-privacy-redactor/en/redact-id-card-photo/"/></url>
+<url><loc>https://pjnjohn.github.io/local-privacy-redactor/huong-dan/che-sao-ke-pdf/</loc><lastmod>2026-12-28</lastmod><xhtml:link rel="alternate" hreflang="vi" href="https://pjnjohn.github.io/local-privacy-redactor/huong-dan/che-sao-ke-pdf/"/><xhtml:link rel="alternate" hreflang="en" href="https://pjnjohn.github.io/local-privacy-redactor/en/redact-bank-statement-pdf/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://pjnjohn.github.io/local-privacy-redactor/en/redact-bank-statement-pdf/"/></url>
+<url><loc>https://pjnjohn.github.io/local-privacy-redactor/en/redact-bank-statement-pdf/</loc><lastmod>2026-12-28</lastmod><xhtml:link rel="alternate" hreflang="vi" href="https://pjnjohn.github.io/local-privacy-redactor/huong-dan/che-sao-ke-pdf/"/><xhtml:link rel="alternate" hreflang="en" href="https://pjnjohn.github.io/local-privacy-redactor/en/redact-bank-statement-pdf/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://pjnjohn.github.io/local-privacy-redactor/en/redact-bank-statement-pdf/"/></url>
 </urlset>
